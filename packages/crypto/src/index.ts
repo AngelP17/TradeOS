@@ -16,7 +16,7 @@ export function bytesToHex(bytes: Uint8Array): Hex {
 }
 
 export async function sha256Bytes(data: Uint8Array): Promise<Uint8Array> {
-  const digest = await crypto.subtle.digest("SHA-256", data.buffer as ArrayBuffer);
+  const digest = await crypto.subtle.digest("SHA-256", Uint8Array.from(data).buffer);
   return new Uint8Array(digest);
 }
 
