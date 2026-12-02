@@ -397,3 +397,8 @@ pnpm build
 # - console chunk ~20.62 kB
 # - full demo chunk ~21.07 kB
 ```
+
+
+## 2026-12-02: reproducible ledger CI
+
+Added deterministic sample time, byte-view hash regression and executable integration tests. Added frozen pnpm install, lint, typecheck, explicit Node test and build gates. Runtime verification pending GitHub Actions; no backend or release claims.
