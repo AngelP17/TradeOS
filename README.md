@@ -131,3 +131,8 @@ pnpm build
 # - console chunk ~8.60 kB
 # - AI demo chunk ~51.44 kB
 ```
+
+
+### Reproducible demo verification
+
+The sample ledger defaults to a fixed UTC timestamp (2024-01-01); callers can pass a different epoch in milliseconds. `pnpm install --frozen-lockfile` followed by `node --experimental-strip-types --test apps/web/tests/ledger.test.ts` (Node 22.16.0) checks event and chain hashes against Node's SHA-256, duty values, Merkle roots and tamper detection. CI also runs lint, typecheck and build. These tests cover the frontend demo, not a deployed backend or legally certified duty calculations. Check the actual workflow result before citing successful execution.
