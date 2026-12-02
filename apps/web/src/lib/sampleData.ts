@@ -22,13 +22,12 @@ async function generateLedgerHash(prevHash: string | null, eventHash: string): P
   return sha256Hex([prevBytes, eventBytes]);
 }
 
-export async function generateSampleLedger(): Promise<LedgerEntry[]> {
+export async function generateSampleLedger(baseTime = Date.UTC(2024, 0, 1)): Promise<LedgerEntry[]> {
   const entries: LedgerEntry[] = [];
   let prevHash: `0x${string}` | null = null;
   let seq = 1;
 
-  const now = new Date();
-  const baseTime = now.getTime();
+  if (!Number.isFinite(baseTime)) throw new Error("Invalid ledger base time");
 
   // Helper to create timestamp
   const ts = (offsetMs: number) => new Date(baseTime + offsetMs).toISOString();
