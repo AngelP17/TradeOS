@@ -1,0 +1,33 @@
+name: Generate TradeOS lint lock candidate
+on:
+  push:
+    branches: [chatgpt/trade-lint-lock]
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pnpm --filter @truthgrid/web add -D -E eslint@9.39.1 @eslint/js@9.39.1 globals@16.5.0 eslint-plugin-react-hooks@7.0.1 eslint-plugin-react-refresh@0.4.24 typescript-eslint@8.46.4
+      - run: |
+          echo TRADE_PACKAGE_BEGIN
+          cat apps/web/package.json
+          echo TRADE_PACKAGE_END
+          echo TRADE_LOCK_BEGIN
+          cat pnpm-lock.yaml
+          echo TRADE_LOCK_END
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trade-lint-lock
+          path: |
+            apps/web/package.json
+            pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - if: always()
+        run: node --experimental-strip-types --test apps/web/tests/ledger.test.ts
