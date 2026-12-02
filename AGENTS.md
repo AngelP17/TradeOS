@@ -102,3 +102,8 @@ pnpm typecheck # pass
 pnpm test      # pass
 pnpm build     # pass
 ```
+
+
+### Ledger verification (2026-12-02)
+
+An explicit integration suite and CI workflow have been added. Run `pnpm install --frozen-lockfile` and `node --experimental-strip-types --test apps/web/tests/ledger.test.ts` using Node 22.16.0. Do not treat the older statement about missing CI/tests as current; check actual run status before claiming a pass.
